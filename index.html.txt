@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Maths Packs — عينات وطلبات عبر واتساب</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="max-w-5xl mx-auto px-4 py-8 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 id="brand" class="text-2xl font-bold">Maths Packs</h1>
+      <p id="subtitle" class="text-slate-400 text-sm">عينات مجانية للأساتذة — طلب الـ Packs مباشرة عبر WhatsApp</p>
+    </div>
+    <a id="top-wa" target="_blank" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-4 py-2 rounded-lg">
+      تواصل عبر واتساب
+    </a>
+  </header>
+
+  <main id="packs" class="max-w-5xl mx-auto px-4 pb-16 grid gap-6 md:grid-cols-2"></main>
+
+  <script>
+    // بدّل هاد المعلومات بشوية بشوية:
+    const SITE_CONFIG = {
+      brand: "أ. عمر — Maths Packs",
+      subtitle: "دروس، سلاسل وفروض — معاينة مجانية وطلب خاص على واتساب",
+      whatsapp: "212600000000", // حط رقمك بلا + وبلا 0 فالأول
+      currency: "DH"
+    };
+
+    const PACKS = [
+      {
+        level: "Tronc Commun Scientifique",
+        price: 120,
+        sampleUrl: "https://drive.google.com/",
+        desc: "عينة درس + سلسلة تمارين. الـ Pack الكامل كيتصيفط بعد التأكيد."
+      },
+      {
+        level: "1ère Bac Sciences Mathématiques",
+        price: 150,
+        sampleUrl: "https://drive.google.com/",
+        desc: "عينة منسقة + تصحيح نموذجي. اطلب النسخة الكاملة على واتساب."
+      }
+    ];
+
+    document.getElementById("brand").textContent = SITE_CONFIG.brand;
+    document.getElementById("subtitle").textContent = SITE_CONFIG.subtitle;
+
+    const waLink = (text) => `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+    document.getElementById("top-wa").href = waLink("السلام عليكم أستاذ، بغيت نستفسر على الـ Packs ديال الرياضيات.");
+
+    const container = document.getElementById("packs");
+    container.innerHTML = PACKS.map(p => `
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-semibold">${p.level}</h2>
+            <span class="text-emerald-400 font-bold">${p.price} ${SITE_CONFIG.currency}</span>
+          </div>
+          <p class="text-slate-400 text-sm mt-2">${p.desc}</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="${p.sampleUrl}" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">
+            معاينة عينة (PDF)
+          </a>
+          <a href="${waLink(`السلام عليكم، بغيت نطلب Pack ${p.level} (${p.price} ${SITE_CONFIG.currency}).`)}" target="_blank"
+             class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm">
+            طلب على واتساب
+          </a>
+        </div>
+      </section>
+    `).join("");
+  </script>
+</body>
+</html>
