@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="Pack Tronc Commun Scientifique (TCS) — عينات مجانية وطلب مباشر عبر واتساب." />
+  <meta name="description" content="باقة الجذع المشترك العلمي (TCS) — عينات مجانية وطلب مباشر عبر واتساب." />
   <title>TCS — Espace Profs</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -38,27 +38,49 @@
 
   <footer id="footer-note" class="max-w-6xl mx-auto px-4 pb-10 text-center text-slate-500 text-xs"></footer>
 
+  <!-- نافذة معاينة PDF -->
+  <div id="pdf-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm p-4 items-center justify-center">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-5xl h-[85vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
+        <h3 id="pdf-title" class="font-semibold text-sm text-emerald-400">معاينة PDF</h3>
+        <div class="flex items-center gap-2">
+          <a id="pdf-newtab" target="_blank" rel="noopener"
+             class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">
+            فتح في تبويب جديد
+          </a>
+          <button id="pdf-close" type="button"
+                  class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs">
+            إغلاق
+          </button>
+        </div>
+      </div>
+      <iframe id="pdf-frame" src="" class="w-full flex-1 bg-slate-950" title="معاينة PDF TCS"></iframe>
+    </div>
+  </div>
+
   <script>
     const SITE_CONFIG = {
       brand: "Maths Packs — Espace Profs",
       subtitle: "Pack TCS — عينات مجانية للأساتذة وطلب مباشر عبر WhatsApp",
-      whatsapp: "212600000000", // bddel b nmrtek bla + w bla 0 f l-wl
+      whatsapp: "212600000000", // استبدل برقمك بدون + وبدون 0 في البداية
       currency: "DH"
     };
+
+    const SAMPLE_BASE = "./samples/tcs-pack.pdf"; // غيّره إلى ./tcs-pack.pdf إذا كان في الجذر
 
     const TCS_PACK = {
       level: "Tronc Commun Scientifique (TCS)",
       price: 150,
-      samplePackUrl: "https://drive.google.com/", // عينة شاملة لـ TCS
+      samplePackUrl: SAMPLE_BASE,
       semesters: {
         S1: {
           title: "Semestre 1 — الدورة الأولى",
           samples: {
-            semester: "https://drive.google.com/",
-            courses: "https://drive.google.com/",
-            seriesLatex: "https://drive.google.com/",
-            ds: "https://drive.google.com/",
-            dm: "https://drive.google.com/"
+            semester: SAMPLE_BASE,
+            courses: SAMPLE_BASE,
+            seriesLatex: SAMPLE_BASE,
+            ds: SAMPLE_BASE,
+            dm: SAMPLE_BASE
           },
           courses: [
             "Ensemble des nombres N, Z, Q, D et R",
@@ -84,11 +106,11 @@
         S2: {
           title: "Semestre 2 — الدورة الثانية",
           samples: {
-            semester: "https://drive.google.com/",
-            courses: "https://drive.google.com/",
-            seriesLatex: "https://drive.google.com/",
-            ds: "https://drive.google.com/",
-            dm: "https://drive.google.com/"
+            semester: SAMPLE_BASE,
+            courses: SAMPLE_BASE,
+            seriesLatex: SAMPLE_BASE,
+            ds: SAMPLE_BASE,
+            dm: SAMPLE_BASE
           },
           courses: [
             "Trigonométrie 1 (Calcul trigonométrique)",
@@ -120,20 +142,43 @@
     document.getElementById("footer-note").textContent = `${SITE_CONFIG.brand} — جميع الحقوق محفوظة`;
 
     const waLink = (text) => `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
-    document.getElementById("top-wa").href = waLink("السلام عليكم، بغيت نستفسر على Pack TCS.");
+    document.getElementById("top-wa").href = waLink("السلام عليكم، أريد الاستفسار عن Pack TCS.");
 
-    function sampleBadge(label, url) {
+    const pdfModal = document.getElementById("pdf-modal");
+    const pdfFrame = document.getElementById("pdf-frame");
+    const pdfTitle = document.getElementById("pdf-title");
+    const pdfNewTab = document.getElementById("pdf-newtab");
+
+    function openPdfModal(url, title) {
+      pdfTitle.textContent = title;
+      pdfFrame.src = url;
+      pdfNewTab.href = url;
+      pdfModal.classList.remove("hidden");
+      pdfModal.classList.add("flex");
+    }
+
+    document.getElementById("pdf-close").addEventListener("click", () => {
+      pdfModal.classList.add("hidden");
+      pdfModal.classList.remove("flex");
+      pdfFrame.src = "";
+    });
+
+    pdfModal.addEventListener("click", (e) => {
+      if (e.target === pdfModal) document.getElementById("pdf-close").click();
+    });
+
+    function sampleButton(label, url, modalTitle, extraClass = "px-3 py-1.5 text-xs border border-slate-700/70") {
       return `
-        <a href="${url}" target="_blank" rel="noopener"
-           class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700/70">
-          عينة ${label}
-        </a>
+        <button type="button" onclick="openPdfModal('${url}', '${modalTitle}')"
+                class="rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 ${extraClass}">
+          معاينة ${label}
+        </button>
       `;
     }
 
     function renderSemesterCard(key, sem) {
       const totalSeries = sem.courses.length * sem.seriesPerCourse;
-      const orderMsg = `السلام عليكم، بغيت نطلب ${TCS_PACK.level} (${sem.title}) — دروس + ${totalSeries} سلاسل + LaTeX + 3 DS (3 نسخ) + 3 DM (3 نسخ).`;
+      const orderMsg = `السلام عليكم، أريد طلب ${TCS_PACK.level} (${sem.title}) — دروس + ${totalSeries} سلاسل + LaTeX + 3 DS (3 نسخ) + 3 DM (3 نسخ).`;
 
       return `
         <article class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
@@ -145,10 +190,7 @@
               </p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <a href="${sem.samples.semester}" target="_blank" rel="noopener"
-                 class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">
-                عينة ${key} كاملة
-              </a>
+              ${sampleButton(`${key} كاملة`, sem.samples.semester, `عينة TCS — ${key}`, "px-3 py-2 text-xs")}
               <a href="${waLink(orderMsg)}" target="_blank" rel="noopener"
                  class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs">
                 طلب ${key} على واتساب
@@ -158,10 +200,10 @@
 
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs text-slate-400">عينات سريعة:</span>
-            ${sampleBadge("الدروس", sem.samples.courses)}
-            ${sampleBadge("السلاسل + LaTeX", sem.samples.seriesLatex)}
-            ${sampleBadge("DS (3 نسخ)", sem.samples.ds)}
-            ${sampleBadge("DM (3 نسخ)", sem.samples.dm)}
+            ${sampleButton("الدروس", sem.samples.courses, `عينة الدروس — ${key}`)}
+            ${sampleButton("السلاسل + LaTeX", sem.samples.seriesLatex, `عينة السلاسل وLaTeX — ${key}`)}
+            ${sampleButton("DS (3 نسخ)", sem.samples.ds, `عينة DS — ${key}`)}
+            ${sampleButton("DM (3 نسخ)", sem.samples.dm, `عينة DM — ${key}`)}
           </div>
 
           <div class="grid md:grid-cols-2 gap-6">
@@ -226,12 +268,9 @@
             <p class="text-xs text-slate-400">Semestre 1 + Semestre 2 • Cours • 3 Séries/Cours + LaTeX • 3 DS (×3) • 3 DM (×3)</p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
-            <a href="${TCS_PACK.samplePackUrl}" target="_blank" rel="noopener"
-               class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">
-              عينة شاملة (PDF)
-            </a>
+            ${sampleButton("شاملة (PDF)", TCS_PACK.samplePackUrl, "عينة شاملة — Pack TCS", "px-3 py-2 text-xs")}
             <span class="text-xl font-bold text-emerald-400">${TCS_PACK.price} ${SITE_CONFIG.currency}</span>
-            <a href="${waLink(`السلام عليكم، بغيت نطلب Pack Complet ${TCS_PACK.level} (${TCS_PACK.price} ${SITE_CONFIG.currency}).`)}"
+            <a href="${waLink(`السلام عليكم، أريد طلب Pack Complet ${TCS_PACK.level} (${TCS_PACK.price} ${SITE_CONFIG.currency}).`)}"
                target="_blank" rel="noopener"
                class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm">
               طلب Pack الكامل
