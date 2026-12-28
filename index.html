@@ -1,30 +1,32 @@
-<!doctype html>
+ <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Maths Packs — عينات وطلبات عبر واتساب</title>
+  <meta name="description" content="عينات مجانية للأساتذة وطلب باقات الرياضيات مباشرة عبر واتساب." />
+  <title>Omar Mesfioui — Maths Packs</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen">
-  <header class="max-w-5xl mx-auto px-4 py-8 flex flex-wrap items-center justify-between gap-4">
+  <header class="max-w-5xl mx-auto px-4 py-8 flex flex-wrap items-center justify-between gap-4 border-b border-slate-800">
     <div>
-      <h1 id="brand" class="text-2xl font-bold">Maths Packs</h1>
-      <p id="subtitle" class="text-slate-400 text-sm">عينات مجانية للأساتذة — طلب الـ Packs مباشرة عبر WhatsApp</p>
+      <h1 id="brand" class="text-2xl font-bold"></h1>
+      <p id="subtitle" class="text-slate-400 text-sm mt-1"></p>
     </div>
-    <a id="top-wa" target="_blank" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-4 py-2 rounded-lg">
+    <a id="top-wa" target="_blank" rel="noopener" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-4 py-2 rounded-lg">
       تواصل عبر واتساب
     </a>
   </header>
 
-  <main id="packs" class="max-w-5xl mx-auto px-4 pb-16 grid gap-6 md:grid-cols-2"></main>
+  <main id="packs" class="max-w-5xl mx-auto px-4 py-10 grid gap-6 md:grid-cols-2"></main>
+
+  <footer id="footer-note" class="max-w-5xl mx-auto px-4 pb-10 text-center text-slate-500 text-xs"></footer>
 
   <script>
-    // بدّل هاد المعلومات بشوية بشوية:
     const SITE_CONFIG = {
-      brand: "أ. عمر — Maths Packs",
-      subtitle: "دروس، سلاسل وفروض — معاينة مجانية وطلب خاص على واتساب",
-      whatsapp: "212600000000", // حط رقمك بلا + وبلا 0 فالأول
+      brand: "أ. عمر المسفيوي — Maths Packs",
+      subtitle: "عينات مجانية للأساتذة — طلب الـ Packs مباشرة عبر WhatsApp",
+      whatsapp: "212600000000", // bddel b nmrtek bla + w bla 0 f l-wl
       currency: "DH"
     };
 
@@ -40,17 +42,30 @@
         price: 150,
         sampleUrl: "https://drive.google.com/",
         desc: "عينة منسقة + تصحيح نموذجي. اطلب النسخة الكاملة على واتساب."
+      },
+      {
+        level: "1ère Bac Sciences Expérimentales",
+        price: 130,
+        sampleUrl: "https://drive.google.com/",
+        desc: "عينة تمارين وفروض محروسة. تواصل على واتساب للتفاصيل."
+      },
+      {
+        level: "3ème Année Collège",
+        price: 100,
+        sampleUrl: "https://drive.google.com/",
+        desc: "عينة سلسلة وتمارين داعمة. اطلب النسخة الكاملة على واتساب."
       }
     ];
 
+    document.title = SITE_CONFIG.brand;
     document.getElementById("brand").textContent = SITE_CONFIG.brand;
     document.getElementById("subtitle").textContent = SITE_CONFIG.subtitle;
+    document.getElementById("footer-note").textContent = `${SITE_CONFIG.brand} — جميع الحقوق محفوظة`;
 
     const waLink = (text) => `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
     document.getElementById("top-wa").href = waLink("السلام عليكم أستاذ، بغيت نستفسر على الـ Packs ديال الرياضيات.");
 
-    const container = document.getElementById("packs");
-    container.innerHTML = PACKS.map(p => `
+    document.getElementById("packs").innerHTML = PACKS.map(p => `
       <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between gap-4">
         <div>
           <div class="flex items-center justify-between gap-2">
@@ -60,10 +75,10 @@
           <p class="text-slate-400 text-sm mt-2">${p.desc}</p>
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href="${p.sampleUrl}" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">
+          <a href="${p.sampleUrl}" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">
             معاينة عينة (PDF)
           </a>
-          <a href="${waLink(`السلام عليكم، بغيت نطلب Pack ${p.level} (${p.price} ${SITE_CONFIG.currency}).`)}" target="_blank"
+          <a href="${waLink(`السلام عليكم، بغيت نطلب Pack ${p.level} (${p.price} ${SITE_CONFIG.currency}).`)}" target="_blank" rel="noopener"
              class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm">
             طلب على واتساب
           </a>
