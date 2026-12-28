@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="باقة الجذع المشترك العلمي (TCS) — الدورة الثانية (Semestre 2) فقط." />
-  <title>TCS — Semestre 2</title>
+  <meta name="description" content="باقة الجذع المشترك العلمي (TCS) — الدورة الثانية ابتداءً من الحدوديات (Polynômes)." />
+  <title>TCS — Semestre 2 (À partir des Polynômes)</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen">
@@ -46,14 +46,14 @@
   <script>
     const SITE_CONFIG = {
       brand: "Maths Packs — Espace Profs",
-      subtitle: "TCS — Semestre 2 فقط • عينات PDF وطلب مباشر عبر WhatsApp",
+      subtitle: "TCS — Semestre 2 (À partir des Polynômes) • عينات PDF وطلب عبر WhatsApp",
       whatsapp: "212600000000", // بدّل برقمك بلا + وبلا 0 فالأول
       currency: "DH"
     };
 
     const TCS_S2 = {
       level: "Tronc Commun Scientifique (TCS)",
-      title: "Semestre 2 — الدورة الثانية",
+      title: "Semestre 2 — À partir des Polynômes",
       price: 100,
       samples: {
         semester: "./samples/tcs-s2.pdf",
@@ -63,6 +63,9 @@
         dm: "./samples/tcs-s2-dm.pdf"
       },
       courses: [
+        "Polynômes",
+        "Équations, inéquations et systèmes",
+        "Ordre dans R",
         "Trigonométrie 1 (Calcul trigonométrique)",
         "Trigonométrie 2 (Équations et inéquations)",
         "Transformation du plan (Translation, Homothétie, Symétrie)",
@@ -89,7 +92,7 @@
     document.getElementById("footer-note").textContent = `${SITE_CONFIG.brand} — جميع الحقوق محفوظة`;
 
     const waLink = (text) => `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
-    document.getElementById("top-wa").href = waLink("السلام عليكم، أريد طلب باقة TCS — Semestre 2 فقط.");
+    document.getElementById("top-wa").href = waLink("السلام عليكم، أريد طلب باقة TCS — Semestre 2 (ابتداءً من الحدوديات).");
 
     const pdfModal = document.getElementById("pdf-modal");
     const pdfFrame = document.getElementById("pdf-frame");
@@ -156,7 +159,7 @@
 
           <div class="grid md:grid-cols-2 gap-6">
             <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-4">
-              <h3 class="font-semibold mb-3">دروس Semestre 2 + السلاسل + LaTeX</h3>
+              <h3 class="font-semibold mb-3">دروس Semestre 2 (ابتداءً من الحدوديات) + السلاسل + LaTeX</h3>
               <ul class="space-y-2 text-sm text-slate-300">
                 ${p.courses.map((c, i) => `
                   <li class="flex items-center justify-between gap-2 border-b border-slate-900 pb-1.5">
