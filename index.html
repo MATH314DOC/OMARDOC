@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="باقة الجذع المشترك العلمي (TCS) — الدورة الثانية ابتداءً من الحدوديات (Polynômes)." />
-  <title>TCS — Semestre 2 (À partir des Polynômes)</title>
+  <meta name="description" content="باقة الجذع المشترك العلمي (TCS) — الدورة الثانية (Semestre 2) فقط." />
+  <title>TCS — Semestre 2</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen">
@@ -39,23 +39,22 @@
           </button>
         </div>
       </div>
-      <iframe id="pdf-frame" src="" class="w-full flex-1 bg-slate-950" title="معاينة PDF TCS"></iframe>
+      <iframe id="pdf-frame" src="" class="w-full flex-1 bg-slate-950" title="معاينة PDF TCS S2"></iframe>
     </div>
   </div>
 
   <script>
     const SITE_CONFIG = {
       brand: "Maths Packs — Espace Profs",
-      subtitle: "TCS — Semestre 2 (À partir des Polynômes) • عينات PDF وطلب عبر WhatsApp",
+      subtitle: "TCS — Semestre 2 فقط • عينات PDF وطلب مباشر عبر WhatsApp",
       whatsapp: "212600000000", // بدّل برقمك بلا + وبلا 0 فالأول
       currency: "DH"
     };
 
-    const TCS_S2_PACK = {
+    const TCS_S2 = {
       level: "Tronc Commun Scientifique (TCS)",
-      scope: "Semestre 2 — À partir des Polynômes",
+      title: "Semestre 2 — الدورة الثانية",
       price: 100,
-      samplePackUrl: "./samples/tcs-s2.pdf",
       samples: {
         semester: "./samples/tcs-s2.pdf",
         courses: "./samples/tcs-s2-cours.pdf",
@@ -64,9 +63,6 @@
         dm: "./samples/tcs-s2-dm.pdf"
       },
       courses: [
-        "Polynômes",
-        "Équations, inéquations et systèmes",
-        "Ordre dans R",
         "Trigonométrie 1 (Calcul trigonométrique)",
         "Trigonométrie 2 (Équations et inéquations)",
         "Transformation du plan (Translation, Homothétie, Symétrie)",
@@ -75,7 +71,6 @@
         "Généralités sur les fonctions numériques"
       ],
       seriesPerCourse: 3,
-      latexIncluded: true,
       ds: [
         { name: "DS 1", versions: ["Version A", "Version B", "Version C"] },
         { name: "DS 2", versions: ["Version A", "Version B", "Version C"] },
@@ -88,13 +83,13 @@
       ]
     };
 
-    document.title = `${SITE_CONFIG.brand} — ${TCS_S2_PACK.scope}`;
+    document.title = `${SITE_CONFIG.brand} — ${TCS_S2.title}`;
     document.getElementById("brand").textContent = SITE_CONFIG.brand;
     document.getElementById("subtitle").textContent = SITE_CONFIG.subtitle;
     document.getElementById("footer-note").textContent = `${SITE_CONFIG.brand} — جميع الحقوق محفوظة`;
 
     const waLink = (text) => `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
-    document.getElementById("top-wa").href = waLink("السلام عليكم، أريد الاستفسار عن باقة TCS الدورة الثانية (ابتداءً من الحدوديات).");
+    document.getElementById("top-wa").href = waLink("السلام عليكم، أريد طلب باقة TCS — Semestre 2 فقط.");
 
     const pdfModal = document.getElementById("pdf-modal");
     const pdfFrame = document.getElementById("pdf-frame");
@@ -129,19 +124,19 @@
     }
 
     function renderPage() {
-      const p = TCS_S2_PACK;
+      const p = TCS_S2;
       const totalSeries = p.courses.length * p.seriesPerCourse;
-      const orderMsg = `السلام عليكم، أريد طلب ${p.level} (${p.scope}) — ${p.courses.length} دروس + ${totalSeries} سلاسل + LaTeX + 3 DS (3 نسخ) + 3 DM (3 نسخ).`;
+      const orderMsg = `السلام عليكم، أريد طلب ${p.level} (${p.title}) — ${p.courses.length} دروس + ${totalSeries} سلاسل + LaTeX + 3 DS (3 نسخ) + 3 DM (3 نسخ).`;
 
       document.getElementById("tcs-container").innerHTML = `
         <section class="bg-slate-900/70 border border-emerald-500/30 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Pack S2</span>
-            <h2 class="text-lg font-bold">${p.level} — ${p.scope}</h2>
+            <span class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Semestre 2 فقط</span>
+            <h2 class="text-lg font-bold">${p.level} — ${p.title}</h2>
             <p class="text-xs text-slate-400">${p.courses.length} دروس • ${totalSeries} سلاسل • LaTeX • 3 DS (×3) • 3 DM (×3)</p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
-            ${sampleButton("شاملة S2 (PDF)", p.samplePackUrl, "عينة شاملة — Semestre 2", "px-3 py-2 text-xs")}
+            ${sampleButton("S2 كاملة", p.samples.semester, "عينة S2 كاملة", "px-3 py-2 text-xs")}
             <span class="text-xl font-bold text-emerald-400">${p.price} ${SITE_CONFIG.currency}</span>
             <a href="${waLink(orderMsg)}" target="_blank" rel="noopener"
                class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm">
@@ -153,7 +148,6 @@
         <article class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
           <div class="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-4">
             <span class="text-xs text-slate-400">معاينة حسب القسم:</span>
-            ${sampleButton("S2 كاملة", p.samples.semester, "عينة S2 كاملة")}
             ${sampleButton("الدروس", p.samples.courses, "عينة الدروس — S2")}
             ${sampleButton("السلاسل + LaTeX", p.samples.seriesLatex, "عينة السلاسل وLaTeX — S2")}
             ${sampleButton("DS (3 نسخ)", p.samples.ds, "عينة DS — S2")}
@@ -162,7 +156,7 @@
 
           <div class="grid md:grid-cols-2 gap-6">
             <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-4">
-              <h3 class="font-semibold mb-3">الدروس (ابتداءً من الحدوديات) + السلاسل + LaTeX</h3>
+              <h3 class="font-semibold mb-3">دروس Semestre 2 + السلاسل + LaTeX</h3>
               <ul class="space-y-2 text-sm text-slate-300">
                 ${p.courses.map((c, i) => `
                   <li class="flex items-center justify-between gap-2 border-b border-slate-900 pb-1.5">
