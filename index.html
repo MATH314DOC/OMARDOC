@@ -88,7 +88,10 @@
       ]
     };
 
-    document.title = `${SITE_CONFIG.brand} — ${TCS_S2_PACK.scope}`; document.getElementById("brand").textContent = SITE_CONFIG.brand; document.getElementById("subtitle").textContent = SITE_CONFIG.subtitle; document.getElementById("footer-note").textContent = `${SITE_CONFIG.brand} — جميع الحقوق محفوظة`;
+    document.title = `${SITE_CONFIG.brand} — ${TCS_S2_PACK.scope}`;
+    document.getElementById("brand").textContent = SITE_CONFIG.brand;
+    document.getElementById("subtitle").textContent = SITE_CONFIG.subtitle;
+    document.getElementById("footer-note").textContent = `${SITE_CONFIG.brand} — جميع الحقوق محفوظة`;
 
     const waLink = (text) => `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
     document.getElementById("top-wa").href = waLink("السلام عليكم، أريد الاستفسار عن باقة TCS الدورة الثانية (ابتداءً من الحدوديات).");
@@ -134,11 +137,79 @@
         <section class="bg-slate-900/70 border border-emerald-500/30 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
           <div>
             <span class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Pack S2</span>
-            <h2 class="text-lg font-bold">${p.level} —${p.scope}</h2>
+            <h2 class="text-lg font-bold">${p.level} — ${p.scope}</h2>
             <p class="text-xs text-slate-400">${p.courses.length} دروس • ${totalSeries} سلاسل • LaTeX • 3 DS (×3) • 3 DM (×3)</p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
             ${sampleButton("شاملة S2 (PDF)", p.samplePackUrl, "عينة شاملة — Semestre 2", "px-3 py-2 text-xs")}
-            <span class="text-xl font-bold text-emerald-400">${p.price}${SITE_CONFIG.currency}</span>
+            <span class="text-xl font-bold text-emerald-400">${p.price} ${SITE_CONFIG.currency}</span>
             <a href="${waLink(orderMsg)}" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-emerald-
+               class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm">
+              طلب S2 على واتساب
+            </a>
+          </div>
+        </section>
+
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+          <div class="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-4">
+            <span class="text-xs text-slate-400">معاينة حسب القسم:</span>
+            ${sampleButton("S2 كاملة", p.samples.semester, "عينة S2 كاملة")}
+            ${sampleButton("الدروس", p.samples.courses, "عينة الدروس — S2")}
+            ${sampleButton("السلاسل + LaTeX", p.samples.seriesLatex, "عينة السلاسل وLaTeX — S2")}
+            ${sampleButton("DS (3 نسخ)", p.samples.ds, "عينة DS — S2")}
+            ${sampleButton("DM (3 نسخ)", p.samples.dm, "عينة DM — S2")}
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-4">
+              <h3 class="font-semibold mb-3">الدروس (ابتداءً من الحدوديات) + السلاسل + LaTeX</h3>
+              <ul class="space-y-2 text-sm text-slate-300">
+                ${p.courses.map((c, i) => `
+                  <li class="flex items-center justify-between gap-2 border-b border-slate-900 pb-1.5">
+                    <span>${i + 1}. ${c}</span>
+                    <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-emerald-300 shrink-0">
+                      ${p.seriesPerCourse} Séries + .tex
+                    </span>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
+
+            <div class="space-y-4">
+              <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-4">
+                <h3 class="font-semibold mb-3">Devoirs Surveillés (3 DS × 3 Versions)</h3>
+                <div class="space-y-2 text-sm">
+                  ${p.ds.map(d => `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="font-medium text-slate-200">${d.name}</span>
+                      <div class="flex gap-1.5">
+                        ${d.versions.map(v => `<span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">${v}</span>`).join("")}
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-4">
+                <h3 class="font-semibold mb-3">Devoirs Maison (3 DM × 3 Versions)</h3>
+                <div class="space-y-2 text-sm">
+                  ${p.dm.map(d => `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="font-medium text-slate-200">${d.name}</span>
+                      <div class="flex gap-1.5">
+                        ${d.versions.map(v => `<span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">${v}</span>`).join("")}
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    renderPage();
+  </script>
+</body>
+</html>
